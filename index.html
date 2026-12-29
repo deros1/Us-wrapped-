@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Us Wrapped — 2026</title>
+<meta name="claude:search" content="An interactive year-in-review for two, in the style of Spotify Wrapped and a scrapbook. Tap through chapters, open memories, vote on awards and play a pass-the-phone quiz. Warm retro colours, a tearable ticket, a date receipt and scratch cards.">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Gochi+Hand&family=Gabarito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffb000;--fg:#2b1408;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font:500 17px/1.5 Gabarito,sans-serif;overflow-x:hidden;background:radial-gradient(circle at 50% -10%,#fff6,transparent 55%),repeating-conic-gradient(from 0deg at 50% 0,#ffffff12 0 8deg,#0000 0 16deg),var(--bg);min-height:100vh}
+main{max-width:720px;margin:auto;padding:24px 20px 120px}main>*{animation:rise .6s cubic-bezier(.2,1.5,.4,1) both}main>:nth-child(2){animation-delay:.1s}main>:nth-child(3){animation-delay:.2s}main>:nth-child(n+4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(2deg)}}
+h1,h2,h3,.big{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:.3em 0;overflow-wrap:anywhere}
+h1{font-size:clamp(3.4rem,17vw,7rem);text-shadow:5px 5px 0 #c2410c}h2{font-size:clamp(2.6rem,12vw,5rem);text-shadow:3px 3px 0 #0003}h3{font-size:1.6rem}.big{font-size:clamp(4rem,24vw,9rem)}
+em,.hand{font:400 1.6rem/1.3 "Gochi Hand",cursive}
+button,.btn{font:800 1.05rem Gabarito,sans-serif;background:var(--fg);color:var(--bg);border:0;border-radius:40px;padding:14px 24px;margin:6px 6px 6px 0;box-shadow:0 5px 0 #0005;cursor:pointer;display:inline-block;text-decoration:none}
+button:active{transform:translateY(5px);box-shadow:none}button.alt{background:none;color:var(--fg);border:2px solid var(--fg)}:focus-visible{outline:3px dashed var(--fg);outline-offset:3px}
+.box,dialog{--bg:#fff1cf;--fg:#2b1408;background:#fff1cf;color:#2b1408;border:3px solid #2b1408;border-radius:24px;box-shadow:8px 8px 0 #2b1408;padding:22px;margin:20px 0}
+dialog{width:min(94vw,640px);max-height:88vh}dialog img{max-width:100%}
+input,textarea{width:100%;font:inherit;padding:11px;margin:4px 0 10px;background:#fff;color:#2b1408;border:2px solid #2b1408;border-radius:10px}input[type=checkbox]{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px;margin:30px 0}
+.card{position:relative;background:#fffaf0;color:#2b1408;border-radius:3px;padding:10px 10px 14px;margin:0;transform:rotate(-4deg)}.card:nth-child(even){transform:rotate(3deg)}.card h3{font:400 1.4rem "Gochi Hand",cursive}
+.tape{position:absolute;top:-14px;left:22%;width:56%;height:30px;background:#e87722cc;touch-action:none;cursor:grab;font-size:.7rem;text-align:center;line-height:30px}
+.ph{aspect-ratio:1;background:#d9822b center/cover;display:flex;align-items:center;justify-content:center;text-align:center}
+.ticket{display:flex;width:100%;padding:0;background:none;box-shadow:none;margin:36px 0;color:#2b1408;filter:drop-shadow(7px 7px 0 #2b1408)}
+.ticket span{background:#fff1cf;padding:26px 16px;transition:transform .6s,opacity .6s;font:400 1.8rem Shrikhand,serif}.ticket span:first-child{flex:1;border-right:3px dashed}
+.torn span:first-child{transform:translate(-30px,20px) rotate(-12deg);opacity:0}.torn span:last-child{transform:translate(40px,60px) rotate(25deg);opacity:0}
+.receipt{background:#fffaf0;color:#2b1408;padding:24px 20px 40px;font:400 1.4rem "Gochi Hand",cursive;clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}
+.line{display:flex;justify-content:space-between;gap:12px;border-bottom:2px dotted;padding:8px 0}.line:last-of-type{animation:rise .4s}.line b{font:400 1.5rem Shrikhand,serif}
+.stamp{display:inline-block;border:5px solid #c2410c;color:#c2410c;padding:4px 16px;font:400 2.2rem Shrikhand,serif;animation:slam .5s .3s both}
+@keyframes slam{from{transform:scale(4) rotate(20deg);opacity:0}to{transform:rotate(-9deg)}}
+.scratch{position:relative;min-height:230px;display:grid;place-items:center;text-align:center}.scratch canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;touch-action:none}
+.vinyl{width:190px;height:190px;border-radius:50%;padding:0;background:radial-gradient(circle,#ffb000 0 24%,#0000 25%),repeating-radial-gradient(circle,#1c0d05 0 3px,#3a2010 4px 6px);color:#2b1408}
+.spin{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+nav{position:fixed;bottom:0;left:0;right:0;background:#2b1408;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0));display:flex;gap:10px;align-items:center}nav button,nav button.alt{--fg:#ffb000;--bg:#2b1408;margin:0;padding:9px 16px}
+.bar{flex:1;display:flex;gap:4px}.bar i{flex:1;height:8px;border-radius:8px;background:#6b4330}.bar i.on{background:#ffb000}
+.drum{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:#2b1408;color:#ffb000;font:400 45vw Shrikhand,serif}
+.bit{position:fixed;top:-20px;width:11px;height:16px;border-radius:3px;z-index:9;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{position:relative;z-index:1;padding-top:64px}nav{z-index:5}
+#fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;top:100%;width:92px;height:110px;border:6px solid #fffaf0;border-bottom-width:20px;background:#d9822b center/cover;box-shadow:4px 5px 0 #0004;display:grid;place-items:center;font:1.1rem "Gochi Hand",cursive;color:#2b1408;animation:up linear infinite}
+@keyframes up{to{transform:translateY(calc(-100vh - 180px)) rotate(var(--r))}}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:8px solid #fffaf0;border-radius:8px;box-shadow:8px 8px 0 #2b1408}
+.slides>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;background:#d9822b center/contain no-repeat;display:grid;place-items:center;font:1.8rem "Gochi Hand",cursive;color:#2b1408;text-align:center;padding:12px}
+@media(prefers-reduced-motion:reduce){#fl{display:none}}
+</style></head><body>
+<div id="fl" aria-hidden="true"></div><main id="m"></main><nav id="n"></nav><dialog id="d"></dialog>
+<script>
+const KEY='uswrapped26';
+const mem=(date,title,caption,old='')=>({date,title,caption,img:'',link:'',old});
+const DEF={a:'Diane',b:'Precious',pin:'',
+stats:'5|movie dates (roughly)\n5|times late, by current estimate\nLots|of food outings\n1|arcade date\n1|pottery date\nEating out|a favourite thing to do\n10,000%|fun had together',
+awards:'CEO of Being Late|1\nMost Dramatic|2\nProfessional Troublemaker|1\nBest Dressed|2\nMost Likely to Be Hungry|2\nBest Photographer|1\nBiggest Softie|2\nMost Likely to Fall Asleep|2\nNonchalant Dreadhead|1',
+quiz:'Who takes longer to get ready?\nWhat is Precious’s go-to food order?\nWhat is Diane’s go-to food order?\nWho was more competitive at the arcade?\nWhose pottery came out better?\nWhat was our best date of 2026?\nName one little habit Precious has.\nName one little habit Diane has.',
+memories:[mem('2026','Movie nights','About five films. About five late arrivals.'),mem('2026','Arcade date','Add who won, if anyone will admit it.'),mem('2026','Pottery date','Add what we tried to make.'),mem('2026','Food outings','Many tables, many plates. Add a favourite.')],
+songs:[],
+little:'The plans didn’t need to be big to be worth looking forward to.\nBeing late together still counts as doing something together. Mostly my fault.\n[Add something Precious does that you love]\n[Add a funny thing only you two would understand]\n[Add a thank-you for a specific day]',
+final:'Another year of memories, laughter, dates, food, adventures and probably being late.\n2026 was a good one.\nAnd if there’s one thing I know, it’s that there’s still so much more to experience.'};
+let S={c:DEF,v:[],q:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S={...S,...x,c:{...DEF,...x.c}}}catch(e){}
+let C=S.c,page=0,turn=0,shown=false;
+const $=s=>document.querySelector(s),m=$('#m'),d=$('#d');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+let save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){setTimeout(()=>alertBox('This could not be saved. Storage may be full, so try fewer or smaller photos.'))}};
+function alertBox(t){d.innerHTML=`<p>${esc(t)}</p><button onclick="d.close()">Close</button>`;if(!d.open)d.showModal()}
+const who=i=>esc(i==1?C.a:C.b);
+const go=p=>{page=p;turn=0;shown=false;si=0;render();scrollTo(0,0)};
+const btn=(t,f,c='')=>`<button class="${c}" onclick="${f}">${t}</button>`;
+function cards(list,key){return `<div class="grid">${list.map(([x,i])=>`<button class="card" onclick="view('${key}',${i})"><div class="ph" style="${x.img?`background-image:url(${esc(x.img)})`:''}">${x.img?'':'Photo goes here'}</div><h3>${esc(x.title)}</h3><small>${esc(x.date)}</small></button>`).join('')}</div>`}
+function view(k,i){const x=C[k][i];d.innerHTML=`${pics_(x).map(u=>`<img src="${esc(u)}" alt="${esc(x.title)}">`).join('')}<h3>${esc(x.title)}</h3><small>${esc(x.date)}</small><p>${esc(x.caption)}</p>${isVid(x.link)?vid(x.link):/^https?:\/\//.test(x.link)?`<p><a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener">Open video or song</a></p>`:'<p><small>No video or music link yet.</small></p>'}${btn('Close','d.close()')}`;d.showModal()}
+const pick=key=>C[key].map((x,i)=>[x,i]);
+function game(kind){
+ const list=lines(C[kind=='v'?'awards':'quiz']),A=S[kind];let i=0;
+ while(i<list.length&&A[i]?.done)i++;
+ if(i==list.length){
+  if(kind=='v'){const s=[0,1].map(p=>list.filter((l,j)=>A[j].x[p]==l.split('|')[1]).length);return `<h3>Ballots closed.</h3><p>Matched the committee: ${who(1)} ${s[0]}, ${who(2)} ${s[1]}.</p>${btn('Vote again',"reset('v')",'alt')}`}
+  const n=A.slice(0,list.length).filter(q=>q.pt).length;return `<div class="big">${n}/${list.length}</div><h3>${n>list.length/2?'Suspiciously in sync.':'Further research (more dates) required.'}</h3>${btn('Play again',"reset('q')",'alt')}`}
+ const [q,w]=list[i].split('|'),r=A[i]||(A[i]={x:[]});
+ let h=`<div class="box"><p>${i+1} of ${list.length}</p><h3>${esc(q)}</h3>`;
+ if(r.x.length<2){const p=r.x.length;
+  if(turn!=p)h+=`<p>Answer hidden. Pass the phone to ${who(p+1)}.</p>${btn(`I’m ${who(p+1)}`,`turn=${p};render()`)}`;
+  else h+=`<p>${who(p+1)}, your turn. No peeking from the other side.</p>`+(kind=='v'?btn(who(1),`answer('v',${i},'1')`)+btn(who(2),`answer('v',${i},'2')`):`<input id="ans" aria-label="Your answer" maxlength="120">${btn('Lock it in',`const t=$('#ans').value.trim();if(t)answer('q',${i},t)`)}`)}
+ else if(!shown)h+=`<p>Both answers are in. Sit together.</p>${btn('Drumroll, please','drum()')}`;
+ else if(kind=='v'){h+=`<p>${who(1)} voted <b>${who(r.x[0])}</b><br>${who(2)} voted <b>${who(r.x[1])}</b></p><p>Official winner</p><h2>${who(w)}</h2><em>${r.x.every(x=>x==w)?'Unanimous. The committee is impressed.':'The people have spoken. Unfortunately, the committee disagrees.'}</em><br>${btn('Next award',`done('v',${i})`)}`}
+ else{const same=r.x[0].toLowerCase()==r.x[1].toLowerCase();h+=`<p>${who(1)}: <b>${esc(r.x[0])}</b><br>${who(2)}: <b>${esc(r.x[1])}</b></p><em>${same?'A perfect match.':'Interesting. Somebody has some explaining to do.'}</em><br>${same?btn('Next (+1 point)',`done('q',${i},1)`):btn('Close enough (+1)',`done('q',${i},1)`)+btn('No point',`done('q',${i},0)`,'alt')}`}
+ return h+'</div>'}
+function answer(k,i,x){S[k][i].x.push(x);save();render()}
+function done(k,i,pt){S[k][i].done=true;S[k][i].pt=pt;turn=0;shown=false;save();render()}
+function reset(k){S[k]=[];turn=0;shown=false;save();render()}
+const P=[
+()=>`<h1>The Us Wrapped<br>2026</h1><p><em>365 days.<br>Two people.<br>A ridiculous amount of memories.</em></p>${btn('Let’s rewind.','go(1)')}`,
+()=>`<h2>2026 by the numbers</h2><p>Tap each line to reveal it.</p>${lines(C.stats).map(l=>{const[n,t]=l.split('|');return `<button class="tap" onclick="this.firstElementChild.innerHTML=this.dataset.n" data-n="${esc(esc(n))}"><div class="big" style="font-size:clamp(3rem,15vw,7rem)">?</div>${esc(t)}</button>`}).join('')}<div class="box"><h3>The cinema struggle</h3><p>Both of us are responsible. But let’s be honest, I deserve most of the blame.</p></div>`,
+()=>`<h2>Our little adventures</h2><p>It didn’t really matter where we went or what we were doing. Somehow, even the simplest plans became something to look forward to. From movie nights to arcade competitions, pottery experiments and our many food outings, spending time with you was always a good time.</p>${cards(pick('memories').filter(([x])=>!x.old),'memories')}<div class="big">10,000%</div><h3>Fun had</h3><p>Not a scientific measurement. Just an accurate one.</p><em>Cheers to doing more fun stuff together next year.</em>`,
+()=>{const now=pick('memories').filter(([x])=>!x.old).sort((x,y)=>x[0].date.localeCompare(y[0].date)),old=pick('memories').filter(([x])=>x.old);return `<h2>The memory vault</h2><p>Our 2026 timeline. Tap a memory to open it.</p>${cards(now,'memories')}${old.length?`<h3>All-time lore</h3>${cards(old,'memories')}`:''}`},
+()=>`<h2>The relationship awards</h2><p>Vote in secret. The committee decided long ago.</p>${game('v')}`,
+()=>`<h2>Who knows who?</h2><p>Same question, two secret answers.</p>${game('q')}`,
+()=>`<h2>The soundtrack</h2>${C.songs.length?cards(pick('songs'),'songs'):'<div class="box"><p>No songs yet. Add the ones that sound like 2026 in Setup.</p></div>'}`,
+()=>`<h2>The little things</h2><p>Tap a note to open it.</p>${lines(C.little).map((t,i)=>`<button class="tap" data-t="${esc(t)}" onclick="this.textContent=this.dataset.t">Note ${i+1}</button>`).join('')}`,
+()=>`<h2>Hello, 2027</h2>${lines(C.final).map(t=>`<p><em>${esc(t)}</em></p>`).join('')}<h1>Cheers to 2027.</h1><h3>More life.<br>More dates.<br>More adventures.<br>More laughter.<br>More fun stuff together.</h3>${btn('Replay from the start',"S.v=[];S.q=[];save();go(0)")}`];
+function render(){
+ m.innerHTML=P[page]()+(page?'':`<p>${btn('Setup','setup()','alt')}</p>`);
+ m.style.animation='none';m.offsetHeight;m.style.animation='';
+ $('#n').innerHTML=`<button class="alt" onclick="go(${Math.max(page-1,0)})" aria-label="Previous chapter">Back</button><div class="bar" aria-label="Chapter ${page+1} of 9">${P.map((_,i)=>`<i class="${i<=page?'on':''}"></i>`).join('')}</div><button onclick="go(${(page+1)%P.length})">${page==8?'Start':'Next'}</button>`}
+function setup(){
+ d.innerHTML=`<h3>Private setup</h3><p>${C.pin?'Enter your PIN.':'Choose a PIN before handing over the phone.'}</p><input id="pin" type="password" aria-label="PIN">${btn('Open','unlock()')}${btn('Cancel','d.close()','alt')}`;d.showModal()}
+function unlock(){const p=$('#pin').value;if(!p)return;if(C.pin&&p!=C.pin){$('#pin').value='';$('#pin').placeholder='Wrong PIN, try again';return}C.pin=p;save();editor()}
+const area=(k,t)=>`<label>${t}<textarea rows="6" data-k="${k}">${esc(C[k])}</textarea></label>`;
+function editor(){
+ d.innerHTML=`<h3>Setup</h3><label>Your name<input data-k="a" value="${esc(C.a)}"></label><label>Partner’s name<input data-k="b" value="${esc(C.b)}"></label>${area('stats','Statistics: number|label')}${area('awards','Awards: name|1 for you, 2 for partner')}${area('quiz','Quiz questions, one per line')}${area('little','Little notes, one per line')}${area('final','Final message')}
+ ${['memories','songs'].map(k=>`<h3>${k=='songs'?'Songs':'Memories'}</h3>${C[k].map((x,i)=>btn(esc(x.title||'Untitled'),`item('${k}',${i})`,'alt')).join('')}${btn('Add new',`item('${k}',-1)`)}`).join('')}
+ <h3>Backup or move to another phone</h3><textarea id="bk" aria-label="Backup text" placeholder="Paste backup text here"></textarea>${btn('Show backup to copy',"keep();$('#bk').value=JSON.stringify(C)",'alt')}${btn('Load pasted backup','load()','alt')}<p>${btn('Save and close','keep();d.close();render()')}</p>`}
+function keep(){d.querySelectorAll('[data-k]').forEach(e=>C[e.dataset.k]=e.value);save()}
+function load(){try{const x=JSON.parse($('#bk').value);if(!Array.isArray(x.memories)||!Array.isArray(x.songs))throw 0;C=S.c={...DEF,...x};S.v=[];S.q=[];save();editor()}catch(e){$('#bk').value='';$('#bk').placeholder='That is not a complete backup. Copy the whole text and paste again.'}}
+function item(k,i){keep();const song=k=='songs',x=C[k][i]||mem('2026','','');let img=x.img,pics=pics_(x);
+ const f=(id,t,v)=>`<label>${t}<input id="${id}" value="${esc(v)}"></label>`;
+ d.innerHTML=`<h3>${song?'Song':'Memory'}</h3>${f('t',song?'Song title':'Title',x.title)}${f('dt',song?'Artist':'Date (2026-06-14 sorts best)',x.date)}${f('cp',song?'Why it matters':'Caption',x.caption)}${f('ln',song?'Music link':'Video link',x.link)}<label>${song?'Cover image':'Photos (pick several together)'}<input id="up" type="file" accept="image/*" multiple></label><p id="st" role="status"></p><button id="clr" class="alt">Remove all photos</button><br>${song?'':`<label><input type="checkbox" id="old" style="width:auto" ${x.old?'checked':''}> Before 2026 (all-time lore)</label><br>`}${btn('Save','') .replace('onclick=""','id="ok"')}${btn('Back','editor()','alt')}${i>=0?btn('Delete',`C.${k}.splice(${i},1);save();editor()`,'alt'):''}`;
+ $('#up').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;$('#st').textContent='Preparing photos…';$('#ok').disabled=true;const out=[];
+for(const f of files){try{const im=await createImageBitmap(f),s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);out.push(c.toDataURL('image/jpeg',.65))}catch(err){}}
+if(out.length){pics=pics.concat(out);img=pics[0]}$('#st').textContent=out.length+' of '+files.length+' photos added, '+pics.length+' in total. Tap Save.';e.target.value='';$('#ok').disabled=false};
+ $('#clr').onclick=()=>{pics=[];img='';$('#st').textContent='Photos removed. Tap Save to keep this change.'};
+ $('#ok').onclick=()=>{const t=$('#t').value.trim();if(!t){$('#st').textContent='Add a title first.';return}const n={title:t,date:$('#dt').value,caption:$('#cp').value,link:$('#ln').value.trim(),img,pics,old:!song&&$('#old').checked?1:''};i<0?C[k].push(n):C[k][i]=n;save();editor()}}
+
+let si=0,ni=0;
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hues=['#ffb000','#c2410c','#fff1cf','#e87722','#7c2d12'];
+function boom(x,y){if(calm())return;for(let i=0;i<80;i++){const e=document.createElement('i');e.className='bit';e.style.background=hues[i%5];const burst=x!=null;e.style.left=(burst?x:Math.random()*innerWidth)+'px';if(burst)e.style.top=y+'px';document.body.append(e);e.animate([{transform:'none'},{transform:`translate(${Math.random()*360-180}px,${burst?Math.random()*400-200:innerHeight+60}px) rotate(${Math.random()*900}deg)`,opacity:burst?0:1}],{duration:900+Math.random()*1400,easing:'ease-out'}).onfinish=()=>e.remove()}}
+function drum(){const at=page,show=()=>{if(page!=at)return;shown=true;render();boom()};if(calm())return show();const e=document.createElement('div');e.className='drum';document.body.append(e);let n=3;e.textContent=n;const t=setInterval(()=>{if(--n)e.textContent=n;else{clearInterval(t);e.remove();show()}},600)}
+function tear(b){if(b.classList.contains('torn'))return;b.classList.add('torn');boom();setTimeout(()=>{if(page==0)go(1)},800)}
+function printLine(){si++;render();if(si==lines(C.stats).length)boom()}
+P[0]=()=>`<h1>The Us Wrapped 2026</h1><p class="hand">365 days. Two people. A ridiculous amount of memories.</p><button class="ticket" onclick="tear(this)"><span>Admit two<br><small class="hand">Showtime: you’re late. Tap to tear.</small></span><span>’26</span></button>`;
+P[1]=()=>{const L=lines(C.stats),done=si>=L.length;return `<h2>The year receipt</h2><div class="receipt">Us, 2026${L.slice(0,si).map(l=>{const[n,t]=l.split('|');return `<div class="line"><span>${esc(t)}</span><b>${esc(n)}</b></div>`}).join('')}<p>${done?'Total: a very good year.':'Printing…'}</p></div>${done?`<p><span class="stamp">Late again</span></p><div class="box"><h3>The cinema struggle</h3>Both of us are responsible. But let’s be honest, I deserve most of the blame.</div>${btn('Reprint','si=0;render()')}`:btn('Print next line','printLine()')}`};
+P[6]=()=>`<h2>The soundtrack</h2>${C.songs.length?`<div class="grid">${C.songs.map((x,i)=>`<div><button class="vinyl" aria-label="Spin ${esc(x.title)}" style="${x.img?`background-image:url(${esc(x.img)});background-size:cover`:''}" onclick="this.classList.toggle('spin')"></button>${btn(esc(x.title),`view('songs',${i})`)}</div>`).join('')}</div>`:'<div class="box">The record crate is empty. Add your songs in Setup.</div>'}`;
+P[7]=()=>{const L=lines(C.little);ni%=L.length||1;return `<h2>The little things</h2><p class="hand">Scratch to read.</p><div class="box scratch"><p class="hand">${esc(L[ni]||'Add a note in Setup.')}</p><canvas></canvas></div>${btn('Reveal','m.querySelector("canvas").remove()','alt')}${btn('Next note','ni++;render()')}`};
+function scratch(c){c.width=c.offsetWidth;c.height=c.offsetHeight;const g=c.getContext('2d');g.fillStyle='#c2410c';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fff1cf';g.font='28px Gabarito';g.textAlign='center';g.fillText('Scratch me',c.width/2,c.height/2);g.globalCompositeOperation='destination-out';
+c.onpointerdown=c.onpointermove=e=>{if(!e.buttons)return;const r=c.getBoundingClientRect();g.beginPath();g.arc(e.clientX-r.left,e.clientY-r.top,28,0,7);g.fill()}}
+function drag(card){const t=document.createElement('span');t.className='tape';t.textContent='drag';card.append(t);let sx,sy,x=0,y=0;t.onclick=e=>e.stopPropagation();t.onpointerdown=e=>{t.setPointerCapture(e.pointerId);sx=e.clientX-x;sy=e.clientY-y;card.style.zIndex=5};t.onpointermove=e=>{if(!t.hasPointerCapture(e.pointerId))return;x=e.clientX-sx;y=e.clientY-sy;card.style.transform=`translate(${x}px,${y}px) rotate(${x/20}deg)`}}
+const themes=['#ffb000','#e87722','#f4a259','#ffd166','#d9622b','#ffb000','#e87722','#ffd166','#7c2d12'];
+const base=render;
+render=()=>{const s=document.documentElement.style;s.setProperty('--bg',themes[page]);s.setProperty('--fg',page==8?'#fff1cf':'#2b1408');base();
+m.querySelectorAll('.card').forEach(drag);const c=m.querySelector('.scratch canvas');if(c)scratch(c);if(page==8)boom()};
+m.addEventListener('click',e=>{if(page==8&&!e.target.closest('button,input,.box'))boom(e.clientX,e.clientY)});
+function pics_(x){return x.pics?.length?x.pics:x.img?[x.img]:[]}
+P[2]=()=>`<h2>Our adventures</h2><p>It didn’t really matter where we went or what we were doing. Spending time with you was always a good time.</p>${C.memories.map((x,i)=>[x,i]).filter(([x])=>!x.old).map(([x,i])=>{const u=pics_(x);return `<h3>${esc(x.title)}</h3><div class="slides" tabindex="0" aria-label="${esc(x.title)} photos">${u.length?u.map(s=>`<div role="img" style="background-image:url(${esc(s)})"></div>`).join(''):[1,2,3].map(n=>`<div>${esc(x.title)}<br>photo ${n} goes here</div>`).join('')}</div>${btn('‹','slide(this,-1)')}${btn('›','slide(this,1)')}${btn('Story',`view('memories',${i})`,'alt')}${isVid(x.link)?vid(x.link):''}<p class="hand">${esc(x.caption)}</p>`}).join('')}<div class="big">10,000%</div><h3>Fun had</h3><p>Not a scientific measurement. Just an accurate one.</p><em>Cheers to doing more fun stuff together next year.</em>`;
+function move(s,d){const w=s.clientWidth,n=s.children.length;s.scrollTo({left:((Math.round(s.scrollLeft/w)+d+n)%n)*w,behavior:'smooth'})}
+function slide(b,d){let e=b.previousElementSibling;while(!e.classList.contains('slides'))e=e.previousElementSibling;move(e,d)}
+setInterval(()=>{if(!calm()&&!d.open)m.querySelectorAll('.slides').forEach(s=>{if(!s.matches(':hover,:focus'))move(s,1)})},3500);
+let sig;
+function floaties(){const all=C.memories.flatMap(pics_),key=all.length+all.join('').slice(-200);if(key===sig)return;sig=key;$('#fl').innerHTML=Array.from({length:12},(_,i)=>{const u=all[i%all.length];return `<div class="float" style="left:${(i*37)%88}%;animation-duration:${14+i%5*3}s;animation-delay:-${i*2.3}s;--r:${i%2?25:-25}deg;${u?`background-image:url(${esc(u)})`:''}">${u?'':'us ’26'}</div>`}).join('')}
+const deco=render;render=()=>{deco();floaties();$('#fl').style.display=page==0||page==8?'':'none'};
+let vaultOpen=false,shot=0;
+const shots=old=>C.memories.filter(x=>!x.old==!old).flatMap(pics_);
+const wall=(u,old)=>`<div class="grid">${u.map((s,i)=>`<button class="card" aria-label="Open photo ${i+1}" onclick="peek(${i},${old})"><div class="ph" style="background-image:url(${esc(s)})"></div></button>`).join('')}</div>`;
+P[3]=()=>{if(!vaultOpen)return `<h2>The memory vault</h2><p class="hand">Pictures of us, locked away.</p><button class="vinyl" style="display:block;margin:30px auto;width:240px;height:240px;color:#fff1cf;font:1.4rem Shrikhand,serif;border:10px solid #2b1408" onclick="this.classList.add('spin');setTimeout(()=>{vaultOpen=true;if(page==3){render();boom()}},900)">TAP TO OPEN</button>`;const u=shots(),o=shots(1);return `<h2>The memory vault</h2><p class="hand">Tap a picture.</p>${u.length?wall(u,0):'<div class="box">No pictures yet. Add them to an adventure in Setup and they land here.</div>'}${o.length?`<h3>All-time lore</h3>${wall(o,1)}`:''}`};
+function peek(i,old){const u=shots(old);shot=i%u.length;d.innerHTML=`<img src="${esc(u[shot])}" alt="Us"><p>${btn('Another one',`peek(${shot+1},${old})`)}${btn('Close','d.close()','alt')}</p>`;if(!d.open)d.showModal()}
+const last=P[8];
+P[8]=()=>`<h3>Love to see what the new year holds for us.</h3>${last()}<div class="box"><h3>Our 2027 bucket jar</h3><input id="wish" maxlength="100" aria-label="A plan for 2027" placeholder="Something we should do in 2027">${btn('Drop it in','wish()')}${btn('Shake the jar','shake()','alt')}<p class="hand" id="drawn" role="status">${(S.jar||[]).length} plans in the jar.</p></div>`;
+function wish(){const t=$('#wish').value.trim();if(!t)return;(S.jar=S.jar||[]).push(t);save();$('#wish').value='';$('#drawn').textContent='Dropped in. '+S.jar.length+' plans in the jar.'}
+function shake(){const j=S.jar||[],o=$('#drawn');o.textContent=j.length?'You pulled: '+j[Math.floor(Math.random()*j.length)]:'The jar is empty. Drop a plan in first.';o.animate([{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'none'}],{duration:250,iterations:3});if(j.length)boom()}
+// ===== TWO-PHONE MODE: paste your Firebase Realtime Database URL between the quotes =====
+const DB='https://wife-life-default-rtdb.firebaseio.com';
+let ans={},last2='';
+const hp=new URLSearchParams(location.hash.slice(1));
+if(hp.get('r')){S.room=hp.get('r');S.me=hp.get('me')=='1'?1:2;save()}
+const api=async(path,method='GET',body)=>{const r=await fetch(`${DB.replace(/\/$/,'')}/rooms/${encodeURIComponent(S.room)}${path}.json`,{method,body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,200));return r.json()};
+const online=()=>DB&&S.room;
+async function sync(){if(!online())return;try{const a=await api('/ans')||{},j=await api('/jar');if(j)S.jar=Object.values(j);const s=JSON.stringify(a);if(s!==last2){last2=s;ans=a;if((page==4||page==5)&&!$('#ans')?.value)render()}}catch(e){}}
+async function pull(){if(!online()||(S.me!=2&&hp.get('me')!='1'))return;try{const c=await api('/cfg');if(!c)return alertBox('This invite has no content yet. Ask for a new link.');C=S.c={...DEF,...c,memories:c.memories||[],songs:c.songs||[]};save();render()}catch(e){alertBox('Could not load. Check your internet and reopen the link.')}}
+async function send(kind,i,val){try{await api(`/ans/${kind}/${i}/${S.me}`,'PUT',val);await sync();render()}catch(e){alertBox('That did not send. Check your internet and try again.')}}
+async function point(i,n){try{await api(`/ans/pt/${i}`,'PUT',n);await sync()}catch(e){alertBox('That did not send. Try again.')}}
+const localGame=game;
+game=kind=>{if(!online())return localGame(kind);
+const list=lines(C[kind=='v'?'awards':'quiz']),me=S.me,them=3-me,get=(i,p)=>ans[kind]?.[i]?.[p];
+const i=list.findIndex((l,n)=>get(n,me)==null);
+if(i>-1){const q=list[i].split('|')[0];return `<div class="box"><p>${who(me)}, ${i+1} of ${list.length}</p><h3>${esc(q)}</h3>`+(kind=='v'?btn(who(1),`send('v',${i},'1')`)+btn(who(2),`send('v',${i},'2')`):`<input id="ans" aria-label="Your answer" maxlength="120">${btn('Lock it in',`const t=$('#ans').value.trim();if(t)send('q',${i},t)`)}`)+'</div>'}
+let score=0;const out=list.map((l,n)=>{const[q,w]=l.split('|'),x=get(n,1),y=get(n,2);if(x==null||y==null)return `<div class="box"><h3>${esc(q)}</h3>Sealed. Waiting for ${who(them)}.</div>`;
+if(kind=='v')return `<div class="box"><h3>${esc(q)}</h3>${who(1)} voted ${who(x)}<br>${who(2)} voted ${who(y)}<h3>Official winner: ${who(w)}</h3>${x==w&&y==w?'The committee is impressed.':'The people have spoken. Unfortunately, the committee disagrees.'}</div>`;
+const same=String(x).toLowerCase()==String(y).toLowerCase(),pt=same?1:ans.pt?.[n];if(pt)score++;return `<div class="box"><h3>${esc(q)}</h3>${who(1)}: ${esc(x)}<br>${who(2)}: ${esc(y)}<br>${same?'A perfect match.':pt==null?btn('Close enough (+1)',`point(${n},1)`)+btn('No point',`point(${n},0)`,'alt'):pt?'Point awarded.':'No point. Explain yourselves.'}</div>`}).join('');
+return (kind=='q'?`<h3>Score: ${score}/${list.length}</h3>`:'<h3>Your ballots are in.</h3>')+out};
+const localWish=wish;
+wish=async()=>{if(!online())return localWish();const t=$('#wish').value.trim();if(!t)return;try{await api('/jar','POST',t);$('#wish').value='';await sync();$('#drawn').textContent='Dropped in. '+S.jar.length+' plans in the jar.'}catch(e){$('#drawn').textContent='That did not send. Try again.'}};
+async function invite(){keep();if(!DB)return alertBox('Add your database URL to the file first.');const old=S.room;if(!S.room)S.room=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');S.me=1;
+try{await api('/cfg','PUT',{...C,pin:''});save();editor();$('#link').value=location.href.split('#')[0]+'#r='+S.room}catch(e){S.room=old;alertBox('Could not create the link. Firebase said: '+e.message)}}
+const localEditor=editor;
+editor=()=>{localEditor();d.insertAdjacentHTML('beforeend',`<h3>Invite ${who(2)}</h3>${btn('Save and get invite link','invite()')}<input id="link" readonly aria-label="Invite link" placeholder="Your link appears here">`)};
+const soloRender=render;
+render=()=>{soloRender();if(S.me==2)m.querySelector('[onclick="setup()"]')?.remove()};
+// ===== BACKGROUND SONG AND VIDEOS =====
+const SONG='music/song.mp3';
+function isVid(u){return /\.(mp4|webm|mov)$/i.test(u||'')}
+function vid(u){return `<video src="${esc(u)}" controls playsinline preload="metadata" style="width:100%;max-height:60vh;margin-top:12px"></video>`}
+const au=new Audio(SONG);au.loop=true;au.volume=.5;let quiet=false;
+const mb=document.createElement('button');mb.style.cssText='position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;z-index:6;padding:8px 14px;margin:0';mb.textContent='🔇 Unmute';document.body.append(mb);
+const playing=()=>[...document.querySelectorAll('video')].some(v=>!v.paused);
+const start=()=>au.play().catch(()=>{});
+mb.onclick=e=>{e.stopPropagation();quiet=!au.paused;quiet?au.pause():start()};
+au.onplay=()=>{mb.hidden=false;mb.textContent='🔊 Mute'};au.onpause=()=>mb.textContent='🔇 Unmute';au.onerror=()=>mb.hidden=true;
+document.addEventListener('click',e=>{if(!quiet&&au.paused&&!playing()&&!e.target.closest('video'))start()},true);
+document.addEventListener('play',e=>{if(e.target.tagName=='VIDEO')au.pause()},true);
+const resume=()=>{if(!quiet&&!playing())start()};
+document.addEventListener('pause',e=>{if(e.target.tagName=='VIDEO')resume()},true);
+d.addEventListener('close',()=>{d.querySelectorAll('video').forEach(v=>v.pause());d.innerHTML='';resume()});
+const still=render;render=()=>{still();resume()};
+// ===== SONG CHOSEN IN SETUP =====
+let song='';
+const store=mode=>new Promise((ok,no)=>{const r=indexedDB.open('uswrapped',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result.transaction('f',mode).objectStore('f'));r.onerror=no});
+const useSong=u=>{if(!u)return;song=u;au.src=u;mb.hidden=false};
+store('readonly').then(s=>{const r=s.get('song');r.onsuccess=()=>useSong(r.result)}).catch(()=>{});
+if(online())api('/song').then(useSong).catch(()=>{});
+function pickSong(input){const f=input.files[0],note=$('#sn');if(!f)return;if(f.size>2e7){note.textContent='That file is over 20 MB. Use a smaller one.';return}note.textContent='Loading song…';
+const r=new FileReader();r.onload=async()=>{useSong(r.result);try{(await store('readwrite')).put(r.result,'song');note.textContent=f.name+(f.size>7e6?' saved on this device only. To share it, use a file under 7 MB.':' saved. Get your invite link again to share it.')}catch(e){note.textContent='It will play now but could not be saved on this device.'}};r.readAsDataURL(f)}
+const edit2=editor;editor=()=>{edit2();d.insertAdjacentHTML('beforeend',`<h3>Background song</h3><label>Choose an MP3 (under 6 MB)<input type="file" accept=".mp3,.m4a,audio/*" onchange="pickSong(this)"></label><p id="sn" role="status">${song?'A song is loaded.':''}</p>`)};
+const inv=invite;invite=async()=>{await inv();if(online()&&song&&song.length<9.9e6)try{await api('/song','PUT',song)}catch(e){alertBox('The link works, but the song did not upload. Try again.')}};
+// ===== LARGER STORAGE (IndexedDB) =====
+d.addEventListener('input',e=>{if(e.target.dataset.k){C[e.target.dataset.k]=e.target.value;save()}});
+const ready=store('readonly').then(s=>new Promise(ok=>{const r=s.get('state');r.onerror=ok;r.onsuccess=()=>{const x=r.result;if(x){S={...S,...x,c:{...DEF,...x.c}};C=S.c}if(hp.get('r')){S.room=hp.get('r');S.me=hp.get('me')=='1'?1:2}ok()}})).catch(()=>{});
+save=async()=>{await ready;const fail=()=>alertBox('This could not be saved on this device.');try{const s=await store('readwrite');s.put(S,'state');s.transaction.oncomplete=()=>localStorage.removeItem(KEY);s.transaction.onabort=fail}catch(e){fail()}};
+render();ready.then(()=>{render();pull();sync()});setInterval(sync,4000);
+</script></body></html>
